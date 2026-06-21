@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Father's Day Wishing You!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            text-align: center;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            max-width: 500px;
+            width: 100%;
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #ffd700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .from-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #00f2fe;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .card-img {
+            width: 120px;
+            height: 120px;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+        p.quote {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+        .share-box {
+            margin-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 20px;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 25px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 1rem;
+            outline: none;
+        }
+        .btn {
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+            box-shadow: 0 4px 15px rgba(255, 65, 108, 0.4);
+            display: inline-block;
+            text-decoration: none;
+        }
+        .btn:hover {
+            transform: scale(1.05);
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Dil ya Father's Day Icon (Emoji) -->
+        <div style="font-size: 70px;" class="card-img">👔❤️</div>
+        
+        <div class="from-name" id="senderName">Aapke Kisi Apne Ne</div>
+        
+        <h1>Happy Father's Day!</h1>
+        
+        <p class="quote">
+            "अजीज भी वो है, नसीब भी वो है, <br>
+            दुनिया की भीड़ में करीब भी वो है, <br>
+            उनकी दुआ से ही चलती है ज़िन्दगी, <br>
+            क्योंकि खुदा भी वो है और तकदीर भी वो है।"
+        </p>
+
+        <!-- WhatsApp par share karne ke liye dynamic form -->
+        <div class="share-box">
+            <input type="text" id="nameInput" placeholder="Yahan apna naam likhein...">
+            <button class="btn" onclick="generateWish()">WhatsApp par Share Karein</button>
+        </div>
+    </div>
+
+    <script>
+        // URL se naam nikalne ke liye function
+        const urlParams = new URLSearchParams(window.location.search);
+        const sender = urlParams.get('name');
+        if (sender) {
+            document.getElementById('senderName').innerText = sender + " Ki Taraf Se";
+        }
+
+        // WhatsApp Link generate karne ke liye
+        function generateWish() {
+            const name = document.getElementById('nameInput').value;
+            if (name.trim() === "") {
+                alert("Kripya apna naam daalein!");
+                return;
+            }
+            const currentUrl = window.location.href.split('?')[0];
+            const shareUrl = currentUrl + "?name=" + encodeURIComponent(name);
+            const whatsappText = `👉 *${name}* ne aapko ek special *Father's Day* ka tohfa bheja hai 🎁\nNeeche diye gaye link par click karke dekhein 👇\n\n${shareUrl}`;
+            
+            window.location.href = "https://api.whatsapp.com/send?text=" + encodeURIComponent(whatsappText);
+        }
+    </script>
+</body>
+</html>
